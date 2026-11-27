@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Year Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #ffffff;
@@ -18,7 +21,7 @@
     --tip-bg: #1c1c1e;
     --tip-text: #ffffff;
     --btn: rgba(0,0,0,.06);
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   :root[data-theme="dark"] {
     --bg: #2b2b2d;
@@ -43,11 +46,18 @@
 
   .theme { position: absolute; top: 0; right: 0; width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--btn); color: var(--text); font-size: 13px; cursor: pointer; display: grid; place-items: center; transition: transform .15s; z-index: 3; }
   .theme:hover { transform: scale(1.08); }
+  button, input { font-family: inherit; }
+  .widget { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+  /* order: countdown (left) | title (middle) | calendar icon (right) */
+  .right { order: 1; }
+  .mid { order: 2; }
+  .cal { order: 3; }
 
   /* LEFT: iPhone calendar icon */
   .cal { --c: clamp(64px, 14vw, 104px); flex: 0 0 auto; width: var(--c); height: var(--c); border-radius: calc(var(--c) * .23); background: var(--icon-bg); border: 1px solid var(--icon-border); box-shadow: var(--icon-shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: background .25s; }
-  .cal .mon { font-size: max(9px, calc(var(--c) * .125)); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red); margin-top: 2px; }
-  .cal .day { font-size: calc(var(--c) * .5); font-weight: 300; line-height: 1; letter-spacing: -.03em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .cal .mon { font-size: max(9px, calc(var(--c) * .15)); font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--red); line-height: 1; margin-top: calc(var(--c) * .02); }
+  .cal .day { font-size: calc(var(--c) * .56); font-weight: 700; line-height: 1; letter-spacing: -.04em; margin-top: calc(var(--c) * .03); font-variant-numeric: tabular-nums; }
 
   /* MIDDLE: year title */
   .mid { flex: 1 1 auto; min-width: 0; text-align: center; }
@@ -139,7 +149,7 @@
       svg = $("svg"), donut = $("donut"), tip = $("tip");
 
   var NS = "http://www.w3.org/2000/svg";
-  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   var QNAMES = ["Q1", "Q2", "Q3", "Q4"];
 
   // ---------- donut geometry ----------
