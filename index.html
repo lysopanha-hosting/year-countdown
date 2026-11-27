@@ -7,83 +7,101 @@
 <style>
   :root {
     --bg: #ffffff;
-    --surface: #f6f6f6;
-    --border: #e8e8e8;
-    --text: #1f1f1f;
-    --muted: #8a8a8a;
-    --accent: #1f1f1f;
-    --track: #ececec;
-    --tip-bg: #1f1f1f;
+    --text: #1c1c1e;
+    --muted: #8e8e93;
+    --accent: #1c1c1e;
+    --track: #e8e8ed;
+    --red: #ff3b30;
+    --icon-bg: #ffffff;
+    --icon-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.12);
+    --icon-border: rgba(0,0,0,.06);
+    --tip-bg: #1c1c1e;
     --tip-text: #ffffff;
-    --shadow: 0 1px 2px rgba(0,0,0,.05);
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --btn: rgba(0,0,0,.06);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   :root[data-theme="dark"] {
     --bg: #2b2b2d;
-    --surface: #343437;
-    --border: #404044;
-    --text: #ececec;
-    --muted: #9a9a9f;
-    --accent: #ececec;
-    --track: #3d3d41;
-    --tip-bg: #ececec;
-    --tip-text: #1f1f1f;
-    --shadow: 0 1px 2px rgba(0,0,0,.25);
+    --text: #f2f2f7;
+    --muted: #98989f;
+    --accent: #f2f2f7;
+    --track: #4a4a4e;
+    --red: #ff453a;
+    --icon-bg: #1c1c1e;
+    --icon-shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.35);
+    --icon-border: rgba(255,255,255,.08);
+    --tip-bg: #f2f2f7;
+    --tip-text: #1c1c1e;
+    --btn: rgba(255,255,255,.1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { background: var(--bg); color: var(--text); font-family: var(--font); transition: background .25s, color .25s; }
-  body { padding: 20px; min-height: 100vh; }
-  .wrap { max-width: 880px; margin: 0 auto; }
+  body { padding: clamp(10px, 3vw, 18px); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
 
-  .topbar { display: flex; justify-content: flex-end; }
-  button { font-family: inherit; cursor: pointer; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 15px; box-shadow: var(--shadow); width: 34px; height: 32px; display: grid; place-items: center; transition: border-color .15s; }
-  button:hover { border-color: var(--muted); }
+  .widget { position: relative; width: 100%; max-width: 760px; display: flex; align-items: center; justify-content: space-between; gap: clamp(10px, 3vw, 24px); padding: 22px 4px 14px; flex-wrap: nowrap; }
 
-  .hero { text-align: center; padding: 20px 0 8px; }
-  .big { font-size: clamp(110px, 30vw, 280px); line-height: .95; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-  .label { margin-top: 6px; font-size: clamp(15px, 2.6vw, 22px); color: var(--muted); font-weight: 500; }
-  .hms { margin-top: 14px; font-size: clamp(14px, 2.4vw, 20px); color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .theme { position: absolute; top: 0; right: 0; width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--btn); color: var(--text); font-size: 13px; cursor: pointer; display: grid; place-items: center; transition: transform .15s; z-index: 3; }
+  .theme:hover { transform: scale(1.08); }
+
+  /* LEFT: iPhone calendar icon */
+  .cal { --c: clamp(64px, 14vw, 104px); flex: 0 0 auto; width: var(--c); height: var(--c); border-radius: calc(var(--c) * .23); background: var(--icon-bg); border: 1px solid var(--icon-border); box-shadow: var(--icon-shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: background .25s; }
+  .cal .mon { font-size: max(9px, calc(var(--c) * .125)); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red); margin-top: 2px; }
+  .cal .day { font-size: calc(var(--c) * .5); font-weight: 300; line-height: 1; letter-spacing: -.03em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* MIDDLE: year title */
+  .mid { flex: 1 1 auto; min-width: 0; text-align: center; }
+  .mid .year { font-size: clamp(34px, 9vw, 92px); line-height: 1; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .mid .sub { margin-top: 8px; font-size: clamp(11px, 2.4vw, 19px); font-weight: 500; color: var(--muted); }
+  .mid .pct { margin-top: 4px; font-size: clamp(9px, 1.8vw, 12px); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* RIGHT: donut + time */
+  .right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; }
+  .donut { --s: clamp(96px, 24vw, 150px); position: relative; width: var(--s); height: var(--s); }
+  .donut svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .donut .q { outline: none; cursor: default; }
+  .donut .track { fill: none; stroke: var(--track); stroke-width: 12; stroke-linecap: round; }
+  .donut .fill { fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round; transition: opacity .2s; }
+  .donut .q.passed .fill { opacity: .3; }
+  .donut .hit { fill: none; stroke: transparent; stroke-width: 24; pointer-events: stroke; }
+  .donut .dc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+  .donut .dc b { font-size: calc(var(--s) * .27); line-height: 1; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .donut .dc span { margin-top: 3px; font-size: max(9px, calc(var(--s) * .08)); color: var(--muted); font-weight: 500; }
+  .hms { margin-top: 10px; font-size: clamp(10px, 1.9vw, 13px); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .hms b { color: var(--text); font-weight: 600; }
 
-  /* quarter bar */
-  .quarters { margin: 56px auto 0; max-width: 640px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .q { position: relative; outline: none; cursor: default; }
-  .q .bar { height: 10px; border-radius: 99px; background: var(--track); overflow: hidden; }
-  .q .bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .6s ease; }
-  .q.passed .bar i { opacity: .35; }
-  .q .name { margin-top: 8px; font-size: 12px; font-weight: 600; text-align: center; }
-  .q .range { font-size: 11px; color: var(--muted); text-align: center; margin-top: 1px; }
-  .q.current .name { color: var(--text); }
-  .q:not(.current) .name { color: var(--muted); }
-
-  .tip { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(4px); background: var(--tip-bg); color: var(--tip-text); font-size: 12px; font-weight: 500; line-height: 1.35; padding: 7px 10px; border-radius: 7px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 5; text-align: center; }
+  .tip { position: absolute; left: 0; top: 0; background: var(--tip-bg); color: var(--tip-text); font-size: 12px; font-weight: 500; line-height: 1.35; padding: 7px 10px; border-radius: 10px; white-space: nowrap; text-align: center; opacity: 0; pointer-events: none; transform: translate(-50%, calc(-100% - 10px)); transition: opacity .15s; z-index: 5; }
+  .tip.show { opacity: 1; }
   .tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--tip-bg); }
-  .q:first-child .tip { left: 0; transform: translateY(4px); }
-  .q:first-child .tip::after { left: 24px; margin-left: 0; }
-  .q:last-child .tip { left: auto; right: 0; transform: translateY(4px); }
-  .q:last-child .tip::after { left: auto; right: 24px; margin-left: 0; }
-  .q:hover .tip, .q:focus .tip { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .q:first-child:hover .tip, .q:first-child:focus .tip,
-  .q:last-child:hover .tip, .q:last-child:focus .tip { transform: translateY(0); }
 
-  .pct { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <button id="themeBtn" type="button" aria-label="Toggle light and dark mode">☾</button>
+<div class="widget">
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle light and dark mode">☾</button>
+
+  <!-- left: today -->
+  <div class="cal" aria-label="Today">
+    <div class="mon" id="mon">Nov</div>
+    <div class="day" id="day">1</div>
   </div>
 
-  <div class="hero">
-    <div class="big" id="days">0</div>
-    <div class="label" id="label">days left</div>
+  <!-- middle: title -->
+  <div class="mid">
+    <div class="year" id="year">2026</div>
+    <div class="sub">Year countdown</div>
+    <div class="pct" id="pct"></div>
+  </div>
+
+  <!-- right: donut -->
+  <div class="right">
+    <div class="donut" id="donut">
+      <svg viewBox="0 0 120 120" id="svg"></svg>
+      <div class="dc"><b id="days">0</b><span id="dayLabel">days</span></div>
+      <div class="tip" id="tip"></div>
+    </div>
     <div class="hms" id="hms"></div>
   </div>
-
-  <div class="quarters" id="quarters"></div>
-  <div class="pct" id="pct"></div>
 </div>
 
 <script>
@@ -115,37 +133,74 @@
   function pad(n) { return String(n).padStart(2, "0"); }
   function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
 
-  var elDays = document.getElementById("days"),
-      elLabel = document.getElementById("label"),
-      elHms = document.getElementById("hms"),
-      elPct = document.getElementById("pct"),
-      elQ = document.getElementById("quarters");
+  var $ = function (id) { return document.getElementById(id); };
+  var elMon = $("mon"), elDay = $("day"), elYear = $("year"), elPct = $("pct"),
+      elDays = $("days"), elDayLabel = $("dayLabel"), elHms = $("hms"),
+      svg = $("svg"), donut = $("donut"), tip = $("tip");
 
+  var NS = "http://www.w3.org/2000/svg";
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var QNAMES = ["Q1", "Q2", "Q3", "Q4"];
-  var QRANGES = ["Jan – Mar", "Apr – Jun", "Jul – Sep", "Oct – Dec"];
-  var builtYear = null, qEls = [];
 
-  function buildQuarters() {
-    elQ.innerHTML = "";
-    qEls = [];
-    for (var i = 0; i < 4; i++) {
-      var q = document.createElement("div");
-      q.className = "q";
-      q.tabIndex = 0; // allows tap / keyboard focus to show the tooltip
-      q.innerHTML =
-        '<div class="tip"></div>' +
-        '<div class="bar"><i></i></div>' +
-        '<div class="name">' + QNAMES[i] + '</div>' +
-        '<div class="range">' + QRANGES[i] + '</div>';
-      elQ.appendChild(q);
-      qEls.push(q);
-    }
+  // ---------- donut geometry ----------
+  var C = 60, R = 48, GAP = 0.14, SPAN = Math.PI / 2 - GAP;
+  function startAngle(i) { return -Math.PI / 2 + i * Math.PI / 2 + GAP / 2; }
+  function arc(a1, a2) {
+    var x1 = C + R * Math.cos(a1), y1 = C + R * Math.sin(a1);
+    var x2 = C + R * Math.cos(a2), y2 = C + R * Math.sin(a2);
+    return "M" + x1.toFixed(2) + " " + y1.toFixed(2) + " A" + R + " " + R + " 0 0 1 " + x2.toFixed(2) + " " + y2.toFixed(2);
   }
 
+  var groups = [], fills = [], texts = ["", "", "", ""], active = -1;
+
+  function mk(tag, cls, d) {
+    var p = document.createElementNS(NS, tag);
+    p.setAttribute("class", cls);
+    if (d) p.setAttribute("d", d);
+    return p;
+  }
+
+  function showTip(i) {
+    active = i;
+    var mid = startAngle(i) + SPAN / 2;
+    var scale = donut.clientWidth / 120;
+    tip.style.left = ((C + R * Math.cos(mid)) * scale) + "px";
+    tip.style.top = ((C + R * Math.sin(mid)) * scale) + "px";
+    tip.innerHTML = texts[i];
+    tip.classList.add("show");
+  }
+  function hideTip(i) {
+    if (active === i) { active = -1; tip.classList.remove("show"); }
+  }
+
+  for (var i = 0; i < 4; i++) {
+    (function (i) {
+      var a1 = startAngle(i), a2 = a1 + SPAN;
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "q");
+      g.setAttribute("tabindex", "0");
+      g.appendChild(mk("path", "track", arc(a1, a2)));
+      var f = mk("path", "fill", "");
+      g.appendChild(f);
+      g.appendChild(mk("path", "hit", arc(a1, a2)));
+      g.addEventListener("mouseenter", function () { showTip(i); });
+      g.addEventListener("mouseleave", function () { hideTip(i); });
+      g.addEventListener("focus", function () { showTip(i); });
+      g.addEventListener("blur", function () { hideTip(i); });
+      svg.appendChild(g);
+      groups.push(g); fills.push(f);
+    })(i);
+  }
+
+  // ---------- tick ----------
   function tick() {
     var now = new Date();
     var y = now.getFullYear();
-    if (builtYear !== y) { buildQuarters(); builtYear = y; }
+
+    // calendar icon + title
+    elMon.textContent = MONTHS[now.getMonth()];
+    elDay.textContent = now.getDate();
+    elYear.textContent = y;
 
     // year countdown
     var yStart = new Date(y, 0, 1), yEnd = new Date(y + 1, 0, 1);
@@ -155,32 +210,37 @@
     var m = Math.floor(left / 60000) % 60;
     var s = Math.floor(left / 1000) % 60;
     elDays.textContent = d;
-    elLabel.textContent = (d === 1 ? "day" : "days") + " left in " + y;
-    elHms.innerHTML = "<b>" + pad(h) + "</b>h &nbsp;<b>" + pad(m) + "</b>m &nbsp;<b>" + pad(s) + "</b>s";
-    elPct.textContent = (((now - yStart) / (yEnd - yStart)) * 100).toFixed(1) + "% of " + y + " complete";
+    elDayLabel.textContent = d === 1 ? "day" : "days";
+    elHms.innerHTML = "<b>" + h + "</b>h &nbsp;<b>" + pad(m) + "</b>m &nbsp;<b>" + pad(s) + "</b>s";
+    elPct.textContent = (((now - yStart) / (yEnd - yStart)) * 100).toFixed(1) + "% complete";
 
-    // quarters
+    // quarters on the donut
     for (var i = 0; i < 4; i++) {
       var qs = new Date(y, i * 3, 1), qe = new Date(y, i * 3 + 3, 1);
-      var el = qEls[i], fill = el.querySelector(".bar i"), tip = el.querySelector(".tip");
       var total = Math.round((qe - qs) / 86400000);
-      var text, pct, state;
+      var frac, state, text;
 
       if (now >= qe) {
-        state = "passed"; pct = 100;
+        state = "passed"; frac = 1;
         text = QNAMES[i] + " passed";
       } else if (now >= qs) {
-        state = "current"; pct = ((now - qs) / (qe - qs)) * 100;
+        state = "current"; frac = (now - qs) / (qe - qs);
         var dl = Math.floor((qe - now) / 86400000);
         text = QNAMES[i] + ": " + (dl < 1 ? "less than 1 day left" : plural(dl, "day") + " left");
       } else {
-        state = "upcoming"; pct = 0;
+        state = "upcoming"; frac = 0;
         var until = Math.ceil((qs - now) / 86400000);
         text = QNAMES[i] + ": " + plural(total, "day") + " left<br>starts in " + plural(until, "day");
       }
-      el.className = "q " + state;
-      fill.style.width = pct.toFixed(2) + "%";
-      tip.innerHTML = text;
+      texts[i] = text;
+      groups[i].setAttribute("class", "q " + state);
+      var a1 = startAngle(i);
+      if (frac <= 0) {
+        fills[i].setAttribute("d", "");
+      } else {
+        fills[i].setAttribute("d", arc(a1, a1 + Math.max(frac, 0.004) * SPAN));
+      }
+      if (active === i) tip.innerHTML = text;
     }
   }
 
